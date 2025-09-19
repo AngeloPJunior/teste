@@ -1,7 +1,6 @@
 // src/app.js
 import express from 'express';
 import cors from 'cors';
-import helmet from 'helmet';
 import morgan from 'morgan';
 import { fileURLToPath } from 'url';
 import { dirname, join } from 'path';
@@ -15,7 +14,11 @@ import authRouter from './routes/auth.js';
 const app = express();
 
 // middlewares base
-app.use(helmet());
+import helmet from 'helmet'; // (ou const helmet = require('helmet'))
+app.use(helmet({
+  contentSecurityPolicy: false,    // desliga CSP (libera <script> inline)
+  crossOriginOpenerPolicy: false   // remove o aviso amarelo
+}));
 app.use(cors());
 app.use(morgan('dev'));
 app.use(express.json());
